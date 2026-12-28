@@ -88,17 +88,19 @@ document.querySelectorAll('.examples button').forEach((b) => b.addEventListener(
 }))
 
 // ---------- Agent 工具治理（agent-toolkit-java：权限 → 限流 → 审计） ----------
-const PERMISSIONS = { admin: ['order:write'], guest: [] }
+const PERMISSIONS = { admin: ['order:read', 'order:write', 'notify:send'], guest: ['order:read'] }
+const TOOL_PERM = { 'order.refund': 'order:write', 'order.query': 'order:read', 'notify.send': 'notify:send' }
 let tokens = 5
 setInterval(() => { tokens = Math.min(5, tokens + 1) }, 2000)
 function audit(caller, result, detail, cls) {
   const row = document.createElement('tr')
-  row.innerHTML = `<td>${new Date().toLocaleTimeString()}</td><td>${caller}</td><td>order.refund</td><td class="${cls}">${result}</td><td>${detail}</td>`
+  row.innerHTML = `<td>${new Date().toLocaleTimeString()}</td><td>${caller}</td><td>${document.getElementById('toolSelect').value}</td><td class="${cls}">${result}</td><td>${detail}</td>`
   document.querySelector('#auditTable tbody').prepend(row)
 }
 function callTool() {
   const caller = document.getElementById('caller').value
-  if (!PERMISSIONS[caller].includes('order:write')) return audit(caller, '拒绝', '无 order:write 权限，执行前拦截', 'deny')
+  const need = TOOL_PERM[document.getElementById('toolSelect').value]
+  if (!PERMISSIONS[caller].includes(need)) return audit(caller, '拒绝', `无 ${need} 权限，执行前拦截`, 'deny')
   if (tokens <= 0) return audit(caller, '限流', '令牌桶已空，超频调用被拒绝', 'limit')
   tokens--
   audit(caller, '成功', '退款已执行，审计落盘', 'ok')
@@ -133,3 +135,58 @@ setInterval(() => {
   document.getElementById('droppedLate').textContent = dropped
   if (firedSeries.length > 1) drawLine('streamChart', [{ color: '#34d399', data: firedSeries }], firedLabels)
 }, 1000)
+
+// ---------- 登录与后端 API（有后端时走 API，GitHub Pages 静态版自动降级本地模式） ----------
+const API_BASE = location.hostname.endsWith('github.io') ? null : ''
+let authToken = localStorage.getItem('console-token') || ''
+async function api(path, options = {}) {
+  if (API_BASE === null) throw new Error('static')
+  const res = await fetch(API_BASE + path, {
+    ...options,
+    headers: { 'Content-Type': 'application/json', ...(authToken ? { Authorization: 'Bearer ' + authToken } : {}) }
+  })
+  if (!res.ok) throw new Error(res.status)
+  return (await res.json()).data
+}
+document.getElementById('loginBtn').addEventListener('click', async () => {
+  const username = document.getElementById('loginUser').value.trim()
+  const password = document.getElementById('loginPass').value
+  try {
+    const data = await api('/api/auth/login', { method: 'POST', body: JSON.stringify({ username, password }) })
+    authToken = data.token; localStorage.setItem('console-token', authToken)
+    document.getElementById('userInfo').textContent = `${data.username} · ${data.roles.join(',')}`
+    document.getElementById('caller').value = data.username === 'admin' ? 'admin' : 'guest'
+  } catch {
+    const ok = (username === 'admin' && password === 'admin123') || (username === 'guest' && password === 'guest123')
+    document.getElementById('userInfo').textContent = ok
+      ? `${username} · ${username === 'admin' ? 'ADMIN' : 'USER'}（本地模式）` : '登录失败：用户名或密码错误'
+    if (ok) document.getElementById('caller').value = username
+  }
+})
+
+// ---------- 知识库文档管理 ----------
+function renderDocs() {
+  document.getElementById('docList').innerHTML = KB.map((d, i) =>
+    `<li><code>${d.id}</code> ${d.text.slice(0, 42)}…<button data-del="${i}">删除</button></li>`).join('')
+  document.querySelectorAll('[data-del]').forEach((b) => b.addEventListener('click', () => {
+    KB.splice(Number(b.dataset.del), 1); renderDocs()
+  }))
+}
+renderDocs()
+document.getElementById('addDoc').addEventListener('click', async () => {
+  const title = document.getElementById('docTitle').value.trim()
+  const content = document.getElementById('docContent').value.trim()
+  if (!title || !content) return
+  try { await api('/api/knowledge/docs', { method: 'POST', body: JSON.stringify({ title, content }) }) } catch {}
+  KB.push({ id: 'doc-' + Date.now(), text: content })
+  renderDocs()
+})
+
+// ---------- 审计导出 ----------
+document.getElementById('exportAudit').addEventListener('click', () => {
+  const rows = [...document.querySelectorAll('#auditTable tbody tr')]
+    .map((tr) => [...tr.children].map((td) => td.textContent).join(','))
+  const blob = new Blob(['时间,调用方,工具,结果,说明\n' + rows.join('\n')], { type: 'text/csv' })
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(blob); a.download = 'audit-log.csv'; a.click()
+})
