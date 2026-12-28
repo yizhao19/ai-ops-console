@@ -2,6 +2,8 @@
 
 > 智能运营控制台：把 AI Agent 治理、RAG 知识库问答、实时指标与数据大屏整合为一个可交互的完整应用。
 
+![CI](https://github.com/yizhao19/ai-ops-console/actions/workflows/main.yml/badge.svg)
+
 **在线访问**：https://yizhao19.github.io/ai-ops-console/
 
 ## 业务场景
