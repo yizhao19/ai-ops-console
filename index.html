@@ -15,7 +15,12 @@
     <button data-tab="agent">Agent 工具治理</button>
     <button data-tab="stream">实时指标</button>
   </nav>
-  <div class="user">admin · ADMIN</div>
+  <div class="user" id="userInfo">未登录（本地演示模式）</div>
+  <div class="login">
+    <input id="loginUser" placeholder="用户名 admin/guest"/>
+    <input id="loginPass" type="password" placeholder="密码"/>
+    <button id="loginBtn">登录</button>
+  </div>
 </header>
 
 <main>
@@ -40,6 +45,10 @@
       <button>整套系统怎么一键部署？</button>
     </div>
     <div id="answer" class="panel answer">输入问题后，这里会给出带引用编号的回答。</div>
+    <div class="panel"><h2>知识库文档（可新增，新增后即可被问答召回）</h2>
+      <div class="ask"><input id="docTitle" placeholder="文档标题"/><input id="docContent" placeholder="文档内容"/><button id="addDoc">新增文档</button></div>
+      <ul id="docList" class="doclist"></ul>
+    </div>
   </section>
 
   <section id="tab-agent" class="tab">
@@ -50,7 +59,9 @@
         <option value="admin">调用方：admin（有 order:write 权限）</option>
         <option value="guest">调用方：guest（无权限）</option>
       </select>
-      <button id="callTool">调用工具 order.refund</button>
+      <select id="toolSelect"><option>order.refund</option><option>order.query</option><option>notify.send</option></select>
+      <button id="callTool">调用工具</button>
+      <button id="exportAudit">导出审计 CSV</button>
       <button id="spamTool">连点 8 次（触发限流）</button>
     </div>
     <div class="panel"><h2>审计日志</h2><table id="auditTable"><thead><tr><th>时间</th><th>调用方</th><th>工具</th><th>结果</th><th>说明</th></tr></thead><tbody></tbody></table></div>
