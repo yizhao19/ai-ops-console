@@ -36,3 +36,9 @@ th { color: #94a3b8; }
 .ok { color: #34d399; } .deny { color: #f87171; } .limit { color: #fbbf24; }
 footer { text-align: center; color: #64748b; font-size: 13px; padding: 22px; }
 footer a { color: #38bdf8; text-decoration: none; }
+
+.login { display: flex; gap: 8px; }
+.login input { background: #0b1220; border: 1px solid #1e2a44; color: #e2e8f0; padding: 7px 10px; border-radius: 8px; width: 130px; }
+.login button { background: #38bdf8; color: #082f49; font-weight: 600; border: 0; padding: 7px 14px; border-radius: 8px; cursor: pointer; }
+.doclist { list-style: none; font-size: 14px; line-height: 2; color: #cbd5e1; }
+.doclist button { margin-left: 10px; background: transparent; color: #f87171; border: 1px solid #1e2a44; border-radius: 6px; cursor: pointer; padding: 2px 8px; }
