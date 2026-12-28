@@ -1,0 +1,9 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: ai-ops-console
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-secret-change-in-production-32chars}
+    ttl-hours: 24
