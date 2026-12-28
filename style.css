@@ -1,0 +1,38 @@
+* { box-sizing: border-box; margin: 0; }
+body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background: #0b1220; color: #e2e8f0; }
+header { display: flex; align-items: center; gap: 28px; padding: 14px 28px; background: #111a2e; border-bottom: 1px solid #1e2a44; flex-wrap: wrap; }
+.brand { font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #38bdf8; }
+nav { display: flex; gap: 8px; flex: 1; flex-wrap: wrap; }
+nav button, .ask button, .examples button { background: transparent; color: #94a3b8; border: 1px solid #1e2a44; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+nav button.active { background: #38bdf8; color: #082f49; font-weight: 600; border-color: #38bdf8; }
+.user { color: #94a3b8; font-size: 13px; }
+main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 48px; }
+.tab { display: none; } .tab.active { display: block; }
+h1 { font-size: 26px; margin-bottom: 6px; }
+.sub { color: #94a3b8; margin-bottom: 22px; font-size: 14px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.card { background: #111a2e; border: 1px solid #1e2a44; border-radius: 12px; padding: 18px; }
+.card span { color: #94a3b8; font-size: 13px; }
+.card strong { display: block; font-size: 30px; margin: 6px 0 4px; }
+.card em { font-style: normal; font-size: 13px; }
+.up { color: #34d399; } .down { color: #f87171; }
+.panel { background: #111a2e; border: 1px solid #1e2a44; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+.panel h2 { font-size: 16px; margin-bottom: 14px; }
+canvas { width: 100%; }
+.rank { display: flex; align-items: center; gap: 12px; margin: 10px 0; font-size: 14px; }
+.rank .name { width: 90px; color: #cbd5e1; }
+.rank .bar { height: 14px; border-radius: 4px; background: #38bdf8; }
+.ask { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.ask input, .ask select { flex: 1; min-width: 240px; background: #111a2e; border: 1px solid #1e2a44; color: #e2e8f0; padding: 10px 14px; border-radius: 8px; font-size: 14px; }
+.ask button { background: #38bdf8; color: #082f49; font-weight: 600; border-color: #38bdf8; }
+.examples { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.answer { line-height: 1.8; font-size: 15px; }
+.answer sup { color: #38bdf8; cursor: pointer; }
+.answer ol { margin: 14px 0 0 20px; color: #94a3b8; font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #1e2a44; }
+th { color: #94a3b8; }
+.ok { color: #34d399; } .deny { color: #f87171; } .limit { color: #fbbf24; }
+footer { text-align: center; color: #64748b; font-size: 13px; padding: 22px; }
+footer a { color: #38bdf8; text-decoration: none; }
