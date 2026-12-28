@@ -18,17 +18,28 @@
 
 系统骨架（鉴权、权限、部署）对应 [spring-vue-starter](https://github.com/yizhao19/spring-vue-starter)。
 
-## 说明
+## 架构
 
-本仓库是零构建的静态演示版，核心机制（混合召回、权限/限流/审计、窗口/水位线）在浏览器内真实运行；
-生产形态为 Spring Boot + Vue 前后端分离，Kafka/Flink 实时链路与向量检索服务。
+```
+浏览器 ──► Nginx ──► 静态前端（大屏 / 问答 / 治理 / 实时指标）
+              └──► Spring Boot 后端 ──► JWT+RBAC 鉴权
+                                  ├──► 知识库服务（文档 CRUD + 召回 + 引用）
+                                  ├──► Agent 治理服务（工具注册 + 权限 + 限流 + 审计）
+                                  └──► 实时指标服务（窗口聚合 + 水位线）
+```
 
-## 本地运行
+- **在线版**（GitHub Pages）：静态前端，核心机制在浏览器内运行，无需部署即可体验全部交互
+- **完整版**（Docker Compose）：前端 + Spring Boot 后端，登录走真实 JWT，问答/治理/指标走后端 API
+
+## 本地运行（完整版）
 
 ```bash
-python3 -m http.server 8000
-# 打开 http://localhost:8000
+docker compose up --build
+# 打开 http://localhost ，演示账号 admin/admin123、guest/guest123
 ```
+
+后端接口：`POST /api/auth/login`、`POST /api/knowledge/ask`、`POST /api/agent/tools/{name}/call`、
+`GET /api/metrics/realtime`、`GET /api/dashboard/summary`，Swagger 文档在 `/swagger-ui.html`。
 
 ## License
 
