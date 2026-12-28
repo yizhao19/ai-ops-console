@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AI Ops Console · 智能运营控制台</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span>AI Ops Console</div>
+  <nav>
+    <button data-tab="dashboard" class="active">运营大屏</button>
+    <button data-tab="rag">知识库问答</button>
+    <button data-tab="agent">Agent 工具治理</button>
+    <button data-tab="stream">实时指标</button>
+  </nav>
+  <div class="user">admin · ADMIN</div>
+</header>
+
+<main>
+  <section id="tab-dashboard" class="tab active">
+    <h1>运营大屏</h1>
+    <p class="sub">指标卡、趋势与排行榜 —— 对应 data-viz-kit 组件与统一指标接口约定。</p>
+    <div class="cards" id="metricCards"></div>
+    <div class="panel"><h2>近 7 日访问趋势</h2><canvas id="trendChart" height="260"></canvas></div>
+    <div class="panel"><h2>热门页面 Top 5</h2><div id="rankList"></div></div>
+  </section>
+
+  <section id="tab-rag" class="tab">
+    <h1>知识库问答</h1>
+    <p class="sub">混合召回 + 引用溯源 —— 对应 rag-playbook。答案只来自知识库，并标注来源编号。</p>
+    <div class="ask">
+      <input id="question" placeholder="试试问：Agent 调用工具前怎么控制权限？"/>
+      <button id="askBtn">提问</button>
+    </div>
+    <div class="examples">
+      <button>限流的令牌桶是怎么工作的？</button>
+      <button>实时事件流用什么做窗口聚合？</button>
+      <button>整套系统怎么一键部署？</button>
+    </div>
+    <div id="answer" class="panel answer">输入问题后，这里会给出带引用编号的回答。</div>
+  </section>
+
+  <section id="tab-agent" class="tab">
+    <h1>Agent 工具治理</h1>
+    <p class="sub">权限校验 → 限流 → 执行 → 审计 —— 对应 agent-toolkit-java。切换调用方身份试试越权与限流。</p>
+    <div class="ask">
+      <select id="caller">
+        <option value="admin">调用方：admin（有 order:write 权限）</option>
+        <option value="guest">调用方：guest（无权限）</option>
+      </select>
+      <button id="callTool">调用工具 order.refund</button>
+      <button id="spamTool">连点 8 次（触发限流）</button>
+    </div>
+    <div class="panel"><h2>审计日志</h2><table id="auditTable"><thead><tr><th>时间</th><th>调用方</th><th>工具</th><th>结果</th><th>说明</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="tab-stream" class="tab">
+    <h1>实时指标</h1>
+    <p class="sub">事件时间窗口 + 水位线 —— 对应 stream-metrics-pipeline。事件乱序、迟到时指标依然可信。</p>
+    <div class="cards">
+      <div class="card"><span>当前窗口 PV</span><strong id="windowPv">0</strong><em id="windowRange">—</em></div>
+      <div class="card"><span>已触发窗口</span><strong id="firedWindows">0</strong><em>水位线越过窗口结束时输出</em></div>
+      <div class="card"><span>丢弃迟到事件</span><strong id="droppedLate">0</strong><em>超过容忍延迟的事件</em></div>
+    </div>
+    <div class="panel"><h2>分钟级 PV（实时）</h2><canvas id="streamChart" height="220"></canvas></div>
+  </section>
+</main>
+
+<footer>AI Ops Console · Java 全栈 / AI Agent / RAG / 实时数据 / 数据可视化 一体化演示 · <a href="https://github.com/yizhao19">github.com/yizhao19</a></footer>
+<script src="app.js"></script>
+</body>
+</html>
